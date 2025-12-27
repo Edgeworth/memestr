@@ -9,14 +9,18 @@ name = "memestr"
 repository = "https://github.com/Edgeworth/memestr"
 version = "0.1.0"
 
+[features]
+default = ["serde"]
+serde = ["dep:serde"]
+
 [dependencies]
-derive_more = {version = "2.0.1", features = ["display"]}
-eyre = "0.6.12"
-serde = {version = "1.0.219", features = ["derive"]}
+serde = {version = "1.0.228", features = ["derive"], optional = true}
+thiserror = "2.0.17"
 
 [dev-dependencies]
-criterion = {version = "0.7.0", features = ["real_blackbox", "html_reports"]}
+criterion = {version = "0.8.1", features = ["real_blackbox", "html_reports"]}
 pretty_assertions = "1.4.1"
+serde_json = "1.0.148"
 
 [[bench]]
 harness = false

@@ -5,15 +5,15 @@ use criterion::{Criterion, criterion_group, criterion_main};
 use memestr::strn::StrN;
 
 fn benchmark_methods(c: &mut Criterion) {
-    let strn8 = StrN::<8>::from_literal("abcdefgh");
-    let strn16 = StrN::<16>::from_literal("abcdefghabcdefgh");
-    let strn24 = StrN::<24>::from_literal("abcdefghabcdefghabcdefgh");
-    let strn32 = StrN::<32>::from_literal("abcdefghabcdefghabcdefghabcdefgh");
+    let strn8 = StrN::<8>::from_literal("abcdefgh").unwrap();
+    let strn16 = StrN::<16>::from_literal("abcdefghabcdefgh").unwrap();
+    let strn24 = StrN::<24>::from_literal("abcdefghabcdefghabcdefgh").unwrap();
+    let strn32 = StrN::<32>::from_literal("abcdefghabcdefghabcdefghabcdefgh").unwrap();
 
-    c.bench_function("StrN<8> index", |b| b.iter(|| black_box(&strn8).index(3)));
-    c.bench_function("StrN<16> index", |b| b.iter(|| black_box(&strn16).index(3)));
-    c.bench_function("StrN<24> index", |b| b.iter(|| black_box(&strn24).index(3)));
-    c.bench_function("StrN<32> index", |b| b.iter(|| black_box(&strn32).index(3)));
+    c.bench_function("StrN<8> byte_at", |b| b.iter(|| black_box(&strn8).byte_at(3)));
+    c.bench_function("StrN<16> byte_at", |b| b.iter(|| black_box(&strn16).byte_at(3)));
+    c.bench_function("StrN<24> byte_at", |b| b.iter(|| black_box(&strn24).byte_at(3)));
+    c.bench_function("StrN<32> byte_at", |b| b.iter(|| black_box(&strn32).byte_at(3)));
 
     c.bench_function("StrN<8> to_ascii_lowercase", |b| {
         b.iter(|| black_box(&strn8).to_ascii_lowercase())
